@@ -83,6 +83,8 @@ class RegistroFragment : Fragment() {
 
                                 navController.navigate(R.id.action_registro_to_login)
                             }
+
+                            is RegisterUiEvent.ShowError -> TODO()
                         }
                     }
                 }
