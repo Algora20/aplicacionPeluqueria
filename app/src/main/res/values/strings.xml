@@ -45,4 +45,35 @@
     <string name="hint_codigo">Codigo</string>
 
     <string name="text_home">Home</string>
+
+
+    <!-- Menús y Navegación -->
+    <string name="menu_lista">Lista</string>
+    <string name="menu_favoritos">Favoritos</string>
+    <string name="menu_contacto">Contacto</string>
+    <string name="menu_preferencias">Preferencias</string>
+    <string name="menu_cerrar_sesion">Cerrar sesión</string>
+    <string name="menu_buscar">Buscar</string>
+    <string name="menu_ordenar">Ordenar</string>
+    <string name="navigation_drawer_open">Abrir menú lateral</string>
+    <string name="navigation_drawer_close">Cerrar menú lateral</string>
+    <string name="nav_header_user">Usuario</string>
+    <string name="nav_header_desc">Imagen de perfil</string>
+
+    <!-- Contacto -->
+    <string name="btn_llamar">Llamar</string>
+    <string name="btn_whatsapp">Enviar WhatsApp</string>
+    <string name="btn_email">Enviar Email</string>
+    <string name="email_subject">Cita previa / Consulta desde la app</string>
+    <string name="error_no_app">No hay ninguna aplicación disponible para realizar esta acción</string>
+
+    <!-- Preferencias -->
+    <string name="pref_idioma">Idioma (Español/Inglés)</string>
+    <string name="pref_modo">Modo (Claro/Oscuro)</string>
+    <string name="pref_notificaciones">Notificaciones (Push/Email)</string>
+
+    <!-- Servicios y Promociones -->
+    <string name="desc_imagen_peluqueria">Imagen del servicio o promoción</string>
+    <string name="desc_favorito">Marcar como favorito</string>
+    <string name="fab_add_desc">Pedir nueva cita</string>
 </resources>

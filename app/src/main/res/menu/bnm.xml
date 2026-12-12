@@ -1,4 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
-
+    <item
+        android:id="@+id/tabFragment"
+        android:icon="@drawable/ic_list"
+        android:title="@string/menu_lista" />
+    <item
+        android:id="@+id/contactFragment"
+        android:icon="@drawable/ic_contact"
+        android:title="@string/menu_contacto" />
+    <item
+        android:id="@+id/preferencesFragment"
+        android:icon="@drawable/baseline_settings_24"
+        android:title="@string/menu_preferencias" />
 </menu>

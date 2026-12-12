@@ -1,6 +1,6 @@
 <resources>
     <!--splashScreen-->
-    <string name="app_name">aplicacionPeluquerias</string>
+
     <string name="titulo">Manolo\'s Barbershop</string>
     <string name="iniciarSesion">Log in</string>
     <string name="registro">Sign up</string>
@@ -44,4 +44,33 @@
     <string name="btn_codigo_recuperacion">Send code</string>
     <string name="hint_codigo">Code</string>
     <string name="text_home">Home</string>
+
+
+
+    <string name="app_name">Hair Salon App</string>
+    <string name="menu_lista">List</string>
+    <string name="menu_favoritos">Favorites</string>
+    <string name="menu_contacto">Contact</string>
+    <string name="menu_preferencias">Preferences</string>
+    <string name="menu_cerrar_sesion">Log out</string>
+    <string name="menu_buscar">Search</string>
+    <string name="menu_ordenar">Sort</string>
+    <string name="navigation_drawer_open">Open navigation drawer</string>
+    <string name="navigation_drawer_close">Close navigation drawer</string>
+    <string name="nav_header_user">User</string>
+    <string name="nav_header_desc">Profile image</string>
+
+    <string name="btn_llamar">Call</string>
+    <string name="btn_whatsapp">Send WhatsApp</string>
+    <string name="btn_email">Send Email</string>
+    <string name="email_subject">Appointment / Inquiry from the app</string>
+    <string name="error_no_app">No application available to perform this action</string>
+
+    <string name="pref_idioma">Language (Spanish/English)</string>
+    <string name="pref_modo">Theme (Light/Dark)</string>
+    <string name="pref_notificaciones">Notifications (Push/Email)</string>
+
+    <string name="desc_imagen_peluqueria">Service or promotion image</string>
+    <string name="desc_favorito">Mark as favorite</string>
+    <string name="fab_add_desc">Book new appointment</string>
 </resources>
