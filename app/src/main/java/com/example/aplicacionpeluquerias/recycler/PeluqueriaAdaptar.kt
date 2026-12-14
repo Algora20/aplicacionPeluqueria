@@ -1,8 +1,10 @@
 package com.example.aplicacionpeluquerias.recycler
 
+import android.media.MediaPlayer
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import com.example.aplicacionpeluquerias.R
 import com.example.aplicacionpeluquerias.databinding.ItemPeluqueriaBinding
 
 class PeluqueriaAdapter(
@@ -18,13 +20,34 @@ class PeluqueriaAdapter(
             binding.tvDescripcion.text = peluqueria.descripcion
             binding.ivPeluqueria.setImageResource(peluqueria.imagenResId)
 
-            binding.cbFav.setOnCheckedChangeListener(null)
-            binding.cbFav.isChecked = peluqueria.fav
+            if(peluqueria.fav){
+                binding.Fav.setImageResource(R.drawable.ic_fav_true)
+            }else{
+                binding.Fav.setImageResource(R.drawable.ic_fav_false)
+            }
+            /*
+            binding.Fav.setOnCheckedChangeListener(null)
+            binding.Fav.isChecked = peluqueria.fav
 
-            binding.cbFav.setOnCheckedChangeListener { _, isChecked ->
+            binding.Fav.setOnCheckedChangeListener { _, isChecked ->
                 peluqueria.fav = isChecked
                 onFavClick(peluqueria)
             }
+
+             */
+            binding.Fav.setOnClickListener {
+                val sonidoResId = if (!peluqueria.fav) R.raw.fav_on else R.raw.fav_of
+
+                val mediaPlayer = MediaPlayer.create(binding.root.context, sonidoResId)
+                mediaPlayer?.setOnCompletionListener { mp ->
+                    mp.release()
+                }
+                mediaPlayer?.start()
+                onFavClick(peluqueria)
+
+            }
+
+
         }
     }
 

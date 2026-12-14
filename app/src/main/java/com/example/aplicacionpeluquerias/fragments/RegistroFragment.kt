@@ -54,6 +54,10 @@ class RegistroFragment : Fragment() {
             binding.etPassword.setText(currentState.password)
         }
 
+        if (binding.etConfirmPassword.text.toString() != currentState.confirmPassword) {
+            binding.etConfirmPassword.setText(currentState.confirmPassword)
+        }
+
         lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED){
                 launch{
@@ -63,7 +67,7 @@ class RegistroFragment : Fragment() {
                         binding.tilEmail.error = state.emailError?.let { getString(it) }
                         binding.tilTelefono.error = state.telefonoError?.let { getString(it) }
                         binding.tilPassword.error = state.passwordError?.let { getString(it) }
-
+                        binding.tilConfirmPassword.error = state.confirmPasswordError?.let { getString(it) }
                         // Habilitar / deshabilitar botón
                         binding.buttonCrearCuenta.isEnabled = state.isRegisterEnabled && !state.isRegister
                     }
@@ -105,6 +109,10 @@ class RegistroFragment : Fragment() {
 
         binding.etPassword.doOnTextChanged { text, _, _, _ ->
             viewModel.onPasswordChanged(text.toString())
+        }
+
+        binding.etConfirmPassword.doOnTextChanged { text, _, _, _ ->
+            viewModel.onConfirmPasswordChanged(text.toString())
         }
 
         binding.buttonCrearCuenta.setOnClickListener {

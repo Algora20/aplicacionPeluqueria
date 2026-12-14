@@ -5,5 +5,5 @@ data class Peluqueria (
     val nombre: String,
     val descripcion: String,
     val imagenResId: Int,
-    var fav: Boolean = false
+    val fav: Boolean = false
 )

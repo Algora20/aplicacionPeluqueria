@@ -34,8 +34,8 @@ class FavFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        adapter = PeluqueriaAdapter(emptyList()) {
-            viewModel.onFavChanged()
+        adapter = PeluqueriaAdapter(emptyList()) { peluqueria ->
+            viewModel.onFavChanged(peluqueria)
         }
 
         binding.rvFavoritas.layoutManager = LinearLayoutManager(requireContext())

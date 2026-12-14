@@ -9,6 +9,8 @@ data class RegisterUiState (
     val telefonoError: Int? = null,
     val password: String = "",
     val passwordError: Int? = null,
-    val isRegister: Boolean=false,
+    val confirmPassword: String = "",
+    val confirmPasswordError: Int? = null,
+    val isRegister: Boolean = false,
     val isRegisterEnabled: Boolean = false
 )

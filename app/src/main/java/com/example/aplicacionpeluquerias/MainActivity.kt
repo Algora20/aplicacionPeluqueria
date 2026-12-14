@@ -63,25 +63,33 @@ class MainActivity : AppCompatActivity() {
         }
 
         navController.addOnDestinationChangedListener { _, destination, _ ->
-            val pantallasSinMenu = setOf(
+            when (destination.id) {
                 R.id.splashFragment,
                 R.id.inicioSesionFragment,
                 R.id.registroFragment,
-                R.id.recuperarContaseniaFragment
-            )
+                R.id.recuperarContaseniaFragment -> {
+                    binding.appBarLayout.visibility = View.GONE
+                    binding.bottomNavigation.visibility = View.GONE
+                    binding.floatingActionButton.visibility = View.GONE
+                    binding.drawerLayout.setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
+                    isInTabFragment = false
+                }
 
-            if (destination.id in pantallasSinMenu) {
-                binding.appBarLayout.visibility = View.GONE
-                binding.bottomNavigation.visibility = View.GONE
-                binding.floatingActionButton.visibility = View.GONE
-                binding.drawerLayout.setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
-                isInTabFragment = false
-            } else {
-                binding.appBarLayout.visibility = View.VISIBLE
-                binding.bottomNavigation.visibility = View.VISIBLE
-                binding.drawerLayout.setDrawerLockMode(DrawerLayout.LOCK_MODE_UNLOCKED)
-                isInTabFragment = (destination.id == R.id.tabFragment)
-                actualizarVisibilidadFab()
+                R.id.tabFragment -> {
+                    binding.appBarLayout.visibility = View.VISIBLE
+                    binding.bottomNavigation.visibility = View.VISIBLE
+                    binding.drawerLayout.setDrawerLockMode(DrawerLayout.LOCK_MODE_UNLOCKED)
+                    isInTabFragment = true
+                    actualizarVisibilidadFab()
+                }
+
+                else -> {
+                    binding.appBarLayout.visibility = View.VISIBLE
+                    binding.bottomNavigation.visibility = View.VISIBLE
+                    binding.floatingActionButton.visibility = View.GONE
+                    binding.drawerLayout.setDrawerLockMode(DrawerLayout.LOCK_MODE_UNLOCKED)
+                    isInTabFragment = false
+                }
             }
             invalidateOptionsMenu()
         }

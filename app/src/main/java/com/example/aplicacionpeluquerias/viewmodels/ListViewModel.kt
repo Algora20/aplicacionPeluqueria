@@ -70,8 +70,12 @@ class ListViewModel : ViewModel() {
         actualizarListas()
     }
 
-    fun onFavChanged() {
-        actualizarListas()
+    fun onFavChanged(peluqueria: Peluqueria) {
+        val index = listaOriginal.indexOfFirst { it.id == peluqueria.id }
+        if (index != -1) {
+            listaOriginal[index] = listaOriginal[index].copy(fav = !listaOriginal[index].fav)
+            actualizarListas()
+        }
     }
 
     private fun actualizarListas() {

@@ -26,8 +26,8 @@ class RegisterViewModel: ViewModel() {
                 nombre = nombre,
                 nombreError = nombreError,
                 isRegisterEnabled = isFormValid(
-                    nombre, currentState.email, currentState.password, currentState.telefono,
-                    nombreError, currentState.emailError, currentState.passwordError, currentState.telefonoError
+                    nombre, currentState.email, currentState.password, currentState.confirmPassword, currentState.telefono,
+                    nombreError, currentState.emailError, currentState.passwordError, currentState.confirmPasswordError, currentState.telefonoError
                 )
             )
         }
@@ -40,8 +40,8 @@ class RegisterViewModel: ViewModel() {
                 email = email,
                 emailError = emailError,
                 isRegisterEnabled = isFormValid(
-                    currentState.nombre, email, currentState.password, currentState.telefono,
-                    currentState.nombreError, emailError, currentState.passwordError, currentState.telefonoError
+                    currentState.nombre, email, currentState.password, currentState.confirmPassword, currentState.telefono,
+                    currentState.nombreError, emailError, currentState.passwordError, currentState.confirmPasswordError, currentState.telefonoError
                 )
             )
         }
@@ -54,8 +54,8 @@ class RegisterViewModel: ViewModel() {
                 telefono = telefono,
                 telefonoError = telefonoError,
                 isRegisterEnabled = isFormValid(
-                    currentState.nombre, currentState.email, currentState.password, telefono,
-                    currentState.nombreError, currentState.emailError, currentState.passwordError, telefonoError
+                    currentState.nombre, currentState.email, currentState.password, currentState.confirmPassword, telefono,
+                    currentState.nombreError, currentState.emailError, currentState.passwordError, currentState.confirmPasswordError, telefonoError
                 )
             )
         }
@@ -64,12 +64,28 @@ class RegisterViewModel: ViewModel() {
     fun onPasswordChanged(password: String) {
         _uiState.update { currentState ->
             val passwordError = validatePassword(password)
+            val confirmPasswordError = validateConfirmPassword(password, currentState.confirmPassword)
             currentState.copy(
                 password = password,
                 passwordError = passwordError,
+                confirmPasswordError = confirmPasswordError,
                 isRegisterEnabled = isFormValid(
-                    currentState.nombre, currentState.email, password, currentState.telefono,
-                    currentState.nombreError, currentState.emailError, passwordError, currentState.telefonoError
+                    currentState.nombre, currentState.email, password, currentState.confirmPassword, currentState.telefono,
+                    currentState.nombreError, currentState.emailError, passwordError, confirmPasswordError, currentState.telefonoError
+                )
+            )
+        }
+    }
+
+    fun onConfirmPasswordChanged(confirmPassword: String) {
+        _uiState.update { currentState ->
+            val confirmPasswordError = validateConfirmPassword(currentState.password, confirmPassword)
+            currentState.copy(
+                confirmPassword = confirmPassword,
+                confirmPasswordError = confirmPasswordError,
+                isRegisterEnabled = isFormValid(
+                    currentState.nombre, currentState.email, currentState.password, confirmPassword, currentState.telefono,
+                    currentState.nombreError, currentState.emailError, currentState.passwordError, confirmPasswordError, currentState.telefonoError
                 )
             )
         }
@@ -85,6 +101,14 @@ class RegisterViewModel: ViewModel() {
             kotlinx.coroutines.delay(1500) // Simula guardado en servidor
             _uiState.update { it.copy(isRegister = false) }
             _uiEvent.send(RegisterUiEvent.NavigationToLogin)
+        }
+    }
+
+    private fun validateConfirmPassword(password: String, confirmPassword: String): Int? {
+        return when {
+            confirmPassword.isEmpty() -> null
+            password != confirmPassword -> R.string.error_passwords_do_not_match
+            else -> null
         }
     }
 
@@ -124,17 +148,24 @@ class RegisterViewModel: ViewModel() {
         nombre: String,
         email: String,
         password: String,
+        confirmPassword: String,
         telefono: String,
-
         nombreError: Int?,
         emailError: Int?,
         passwordError: Int?,
+        confirmPasswordError: Int?,
         telefonoError: Int?
-    ): Boolean{
-        return nombre.isNotBlank()&& email.isNotBlank()&&
-                password.isNotBlank() && telefono.isNotBlank() &&
-                nombreError==null && emailError==null && passwordError==null &&
-                telefonoError==null
+    ): Boolean {
+        return nombre.isNotBlank() &&
+                email.isNotBlank() &&
+                password.isNotBlank() &&
+                confirmPassword.isNotBlank() &&
+                telefono.isNotBlank() &&
+                nombreError == null &&
+                emailError == null &&
+                passwordError == null &&
+                confirmPasswordError == null &&
+                telefonoError == null
     }
 
 
